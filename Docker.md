@@ -27,6 +27,8 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 ```
 
+> It is recommended that when testing new packages, or making any changes to the image, you create the image with a new tag. How to do this is explained in the build script section.
+
 # Docker scripts
 To facilitate development and use, we have developed bash scripts for build and run. You can check out more details about the scripts below.
 
@@ -35,14 +37,20 @@ To facilitate development and use, we have developed bash scripts for build and 
 ## Configs files
 In order to make the scripts to deal with docker more parameterized, we created configuration files, which can be found in the ```docker/config``` folder.
 
-- ```bashrc```: The bashrc file is a configuration script that runs whenever a new interactive terminal is started
-- ```docker_configs.sh```: Contains variables that are used in build and run scripts. Making it easier to modify them in both scripts (e.g. container name, image name, username)
-- ```tools.sh```: Contains some useful functions for scripts
+- [```bashrc```](https://github.com/JPBG-USP/graspe/blob/main/docker/config/bashrc): The bashrc file is a configuration script that runs whenever a new interactive terminal is started
+- [```docker_configs.sh```](https://github.com/JPBG-USP/graspe/blob/main/docker/config/docker_configs.sh): Contains variables that are used in build and run scripts. Making it easier to modify them in both scripts (e.g. container name, image name, username)
+- [```tools.sh```](https://github.com/JPBG-USP/graspe/blob/main/docker/config/tools.sh): Contains some useful functions for scripts
 
 > ❗There are two variables that are essential for the scripts, and to be changed they must be changed script by script manually. They are the name of the `WORKREPO` and the path to ```CONFIGFILE```
 
 ## Build script
-The **build** script checks that you are in the correct folder (`WORKREPO`) and then runs `source` in the `docker_configs.sh` and `tools.sh`scripts.
+It is used to properly build the docker image, with the necessary configurations. It is executed from the following command.
+
+```bash
+bash docker/scripts/build.sh
+```
+
+The **build** script checks if you are in the correct folder (`WORKREPO`) and then runs `source` in the `docker_configs.sh` and `tools.sh`scripts.
 
 After that, it checks if there is an image already with the same name defined in the docker configuration file. If it already exists, it will offer to create the image with a new tag
 
@@ -56,6 +64,12 @@ If everything goes well, you should receive the message:
 ```
 
 ## Run script
+It is used to properly run the docker container, with the necessary configurations and permissions. It is executed from the following command.
+
+```bash
+bash docker/scripts/run.sh
+```
+
 
 The **run** script works similar to the build, it checks if it is in the correct folder, runs `source` in the `docker_configs.sh` and `tools.sh` files.
 
