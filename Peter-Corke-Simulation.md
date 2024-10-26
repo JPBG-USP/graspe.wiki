@@ -26,7 +26,7 @@ python3 peter_corke/scripts/demo.py
 This should start viewing the robot, like the image below
 
 <p align="center">
-  <img src="https://github.com/JPBG-USP/graspe/blob/main/docs/images/peter_corke_simulation.png" width="200">
+  <img src="https://github.com/JPBG-USP/graspe/blob/main/docs/images/peter_corke_simulation.png" width="600">
 </p>
 
 ---
@@ -64,7 +64,7 @@ The class initialization receives the parameters of the most important dimension
 
 
 <p align="center">
-  <img src="https://github.com/JPBG-USP/graspe/blob/main/docs/images/coordinate_axes.png" width="200">
+  <img src="https://github.com/JPBG-USP/graspe/blob/main/docs/images/coordinate_axes.png" width="600">
 </p>
 
 ### `ik_calculator(self, end_effector: SE3) -> np.ndarray:`
