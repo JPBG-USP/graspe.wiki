@@ -23,7 +23,7 @@ RUN apt-get update \
         ros-humble-tf2-ros \
         ros-humble-xacro \
         ros-humble-rviz2 \
-        ros-humble-<new-ros-package>
+        ros-humble-<new-ros-package> # add the package here
     && rm -rf /var/lib/apt/lists/*
 ```
 
