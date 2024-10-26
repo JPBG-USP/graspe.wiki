@@ -6,8 +6,8 @@ Is recommend having prior knowledge of docker, you can find the documentation [h
 # Docker image
 Our image is based on Ubuntu 22.04, with ROS2 Humble. Some base info about our docker image can be found below
 - **Base Image:** ```osrf/ros:humble-desktop-full```
-- **Dockerfile:** [Dockerfile.roshumble](../docker/Dockerfile.roshumble)
-- **Image memory:** 4.25 GB
+- **Dockerfile:** [Dockerfile.roshumble](https://github.com/JPBG-USP/graspe/blob/main/docker/Dockerfile.roshumble)
+- **Image memory:** ~5 GB
 
 ## Installing new ros packages
 When developing projects with ROS, it is common to need to install additional packages. If you are using Grasp-e as the basis for your project, you will likely need to install new packages. You can do this directly within the container by using the command ```apt install $ROS_DISTRO-<package-name>```. However, this installation will be temporary, as the package will not be present when you start a new container.
@@ -81,8 +81,6 @@ Then it checks if there is already a container with the same name, if so, it ask
     ```bash
     docker container stop <container-name>
     ```
-
-> ❗You can check out our docker cheat sheet at [Cheat Sheet](docker_cheat_sheet)
 
 ## Exec script
 
