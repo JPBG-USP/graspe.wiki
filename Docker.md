@@ -1,4 +1,3 @@
-# Docker 
 We use Docker in the project because it avoids compatibility and versioning problems, helping with team development across multiple operating systems.
 
 Is recommend having prior knowledge of docker, you can find the documentation [here](https://docs.docker.com/), we also recommend the playlist of [Docker for Robotics](https://www.youtube.com/watch?v=XcJzOYe3E6M&list=PLunhqkrRNRhaqt0UfFxxC_oj7jscss2qe) from [Articulated Robotics](https://www.youtube.com/@ArticulatedRobotics) channel.
